@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+.next/
+dist/
+venv/
+__pycache__/
+
+# Environment Variables (Security)
+.env
+.env.local
+
+# Automated Runtime Downloads
+node-v20.12.0-win-x64/
+node.zip
+
+# Logs and OS files
+*.log
+.DS_Store
+npm-debug.log*
