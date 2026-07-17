@@ -17,3 +17,4 @@ node.zip
 *.log
 .DS_Store
 npm-debug.log*
+backend/local-db/  

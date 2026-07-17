@@ -26,15 +26,28 @@ app.use('/api/ideas', ideaRoutes);
 
 // Database Connection
 const { MongoMemoryServer } = require('mongodb-memory-server');
+const fs = require('fs');
+const path = require('path');
 
 async function connectDB() {
   try {
-    const mongoServer = await MongoMemoryServer.create();
+    const dbPath = path.join(__dirname, 'local-db');
+    if (!fs.existsSync(dbPath)) {
+      fs.mkdirSync(dbPath);
+    }
+    
+    // Explicitly start mongod process pointing to the local-db folder
+    const mongoServer = await MongoMemoryServer.create({
+      instance: {
+        dbPath: dbPath,
+        storageEngine: 'wiredTiger'
+      }
+    });
     const uri = mongoServer.getUri();
     await mongoose.connect(uri);
-    console.log('MongoDB Memory Server Connected on ' + uri);
+    console.log('MongoDB Memory Server Connected (Persistent) on ' + uri);
   } catch (err) {
-    console.log(err);
+    console.log('Database connection error:', err);
   }
 }
 connectDB();

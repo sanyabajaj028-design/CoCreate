@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import Sidebar from '@/components/Sidebar'
 
 export const metadata: Metadata = {
   title: 'CoCreate | Connect Through Ideas',
@@ -12,14 +13,21 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className="bg-white min-h-screen text-gray-900">
-        <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-md border-b border-gray-100 z-50">
-           <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-              <span className="font-extrabold text-xl tracking-tight">CoCreate.</span>
-           </div>
-        </nav>
-        <div className="pt-16">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+              document.documentElement.classList.add('dark')
+            } else {
+              document.documentElement.classList.remove('dark')
+            }
+          } catch (_) {}
+        `}} />
+      </head>
+      <body className="bg-background min-h-screen text-textMain flex transition-colors duration-300">
+        <Sidebar />
+        <div className="flex-1 ml-64 min-h-screen transition-all duration-300">
             {children}
         </div>
       </body>

@@ -35,20 +35,20 @@ export default function IdeaRoom({ params }: { params: { id: string } }) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col items-center pt-24 pb-12 px-4 sm:px-8">
+    <div className="min-h-screen bg-background flex flex-col items-center pt-24 pb-12 px-4 sm:px-8">
       
       <div className="w-full max-w-5xl flex justify-between items-center mb-6">
-         <Link href="/feed" className="text-gray-500 hover:text-gray-900 transition-colors font-medium">← Back</Link>
+         <Link href="/feed" className="text-textMuted hover:text-textMain transition-colors font-medium">← Back</Link>
          <div className="px-4 py-2 bg-green-100 text-green-700 rounded-full text-xs font-bold uppercase tracking-wider">Live Workspace</div>
       </div>
 
-      <div className="w-full max-w-5xl bg-white rounded-[2rem] shadow-soft border border-gray-100 flex flex-col h-[75vh] overflow-hidden">
+      <div className="w-full max-w-5xl bg-card rounded-[2rem] shadow-soft border border-border flex flex-col h-[75vh] overflow-hidden">
         
         {/* Header */}
-        <div className="px-10 py-8 border-b border-gray-100 bg-white flex justify-between items-center">
+        <div className="px-10 py-8 border-b border-border bg-card flex justify-between items-center">
           <div>
-            <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight">Collaboration Room</h2>
-            <p className="mt-1 text-sm text-gray-400 font-medium">Project Channel #{params.id}</p>
+            <h2 className="text-3xl font-extrabold text-textMain tracking-tight">Collaboration Room</h2>
+            <p className="mt-1 text-sm text-textMuted font-medium">Project Channel #{params.id}</p>
           </div>
           
           <div className="hidden sm:flex -space-x-2">
@@ -61,15 +61,15 @@ export default function IdeaRoom({ params }: { params: { id: string } }) {
         {/* Chat Log */}
         <div className="flex-1 px-10 py-8 overflow-y-auto bg-[#fafafa] space-y-6">
           {messages.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-gray-400 space-y-4">
+            <div className="h-full flex flex-col items-center justify-center text-textMuted space-y-4">
                <span className="text-4xl">💭</span>
                <p>No messages yet. Start evaluating ideas!</p>
             </div>
           ) : (
             messages.map((m, i) => (
               <div key={i} className={`flex flex-col ${m.sender === 'You' ? 'items-end' : 'items-start'}`}>
-                <span className="text-xs font-semibold text-gray-400 mb-1 ml-2 mr-2">{m.sender}</span>
-                <div className={`px-6 py-4 rounded-2xl max-w-md shadow-sm ${m.sender === 'You' ? 'bg-gray-900 text-white rounded-br-sm' : 'bg-white border border-gray-100 text-gray-800 rounded-bl-sm'}`}>
+                <span className="text-xs font-semibold text-textMuted mb-1 ml-2 mr-2">{m.sender}</span>
+                <div className={`px-6 py-4 rounded-2xl max-w-md shadow-sm ${m.sender === 'You' ? 'bg-primary border-primary text-white text-white rounded-br-sm' : 'bg-card border border-border text-textMain rounded-bl-sm'}`}>
                   {m.text}
                 </div>
               </div>
@@ -78,15 +78,15 @@ export default function IdeaRoom({ params }: { params: { id: string } }) {
         </div>
 
         {/* Messaging Input */}
-        <form onSubmit={sendMessage} className="p-6 bg-white border-t border-gray-100 flex gap-4 items-center">
+        <form onSubmit={sendMessage} className="p-6 bg-card border-t border-border flex gap-4 items-center">
           <input 
             value={input} 
             required
             onChange={(e)=>setInput(e.target.value)} 
-            className="flex-1 px-6 py-4 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-900 transition-all font-medium text-gray-800 placeholder-gray-400" 
+            className="flex-1 px-6 py-4 rounded-xl bg-background border border-border focus:outline-none focus:ring-2 focus:ring-primary transition-all font-medium text-textMain placeholder-textMuted text-textMain" 
             placeholder="Discuss project requirements..." 
           />
-          <button type="submit" className="px-10 py-4 bg-gray-900 text-white rounded-xl font-bold hover:bg-black transition-colors shadow-soft hover:shadow-lg">
+          <button type="submit" className="px-10 py-4 bg-primary border-primary text-white text-white rounded-xl font-bold hover:bg-black transition-colors shadow-soft hover:shadow-lg">
             Send
           </button>
         </form>

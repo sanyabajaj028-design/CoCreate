@@ -5,13 +5,44 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 17, 24, 39;
-  --background-rgb: 255, 255, 255;
+  --color-bg: #ffffff;
+  --color-surface: #f3f4f6;
+  --color-card: #ffffff;
+  --color-primary: #0ea5e9;
+  --color-primary-dark: #0284c7;
+  --color-text-main: #000000;
+  --color-text-muted: #4b5563;
+  --color-border: #e5e7eb;
+}
+
+.dark {
+  --color-bg: #111827;
+  --color-surface: #1f2937;
+  --color-card: #1f2937;
+  --color-primary: #0ea5e9;
+  --color-primary-dark: #38bdf8;
+  --color-text-main: #ffffff;
+  --color-text-muted: #9ca3af;
+  --color-border: #374151;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: rgb(var(--background-rgb));
+  color: var(--color-text-main);
+  background: var(--color-bg);
   font-family: 'Inter', sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Custom interactive animations */
+.fade-in {
+  animation: fadeIn 0.4s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
